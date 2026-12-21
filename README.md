@@ -1,45 +1,13 @@
-# Biubiu Releases & Changelog (`leon2017/heybiubiu`)
+# biubiu
 
-Official distribution hub for **Biubiu** desktop installers, SHA-256 verification manifests, and release changelogs.
+**An infinite canvas for designing by hand or with your own AI tools.**
 
-- **Latest Releases**: <https://github.com/leon2017/heybiubiu/releases/latest>
-- **All Releases**: <https://github.com/leon2017/heybiubiu/releases>
-- **Release Notes**: [CHANGELOG.md](./CHANGELOG.md)
+Create and refine designs in a local project. Use the editor directly, or connect a supported agent or model provider. A biubiu account and an AI provider account are separate.
 
-## Desktop Installers & Developer Tools
+**Desktop downloads are not available yet.** Verified Windows and macOS installers will appear on the [Releases page](https://github.com/heybiubiu-dev/heybiubiu/releases). GitHub's source archives contain distribution notes, not the application.
 
-| Deliverable | Artifact / Entry | Architecture / Runtime | Notes |
-|---|---|---|---|
-| **Windows Desktop** | `Biubiu Setup 0.1.0.exe` | Windows x64 (`nsis`) | Signed installer; 7/7 Electron Security Fuses hardened; OS DPAPI credential protection; auto-update |
-| **macOS Desktop** | `Biubiu-0.1.0-universal.dmg` / `.zip` | Apple Silicon + Intel (`universal`) | Hardened Runtime; Apple Developer ID signed & notarized; auto-update |
-| **Biubiu CLI** | `biubiu` (Standalone CLI) | Node.js `>= 20` (Win / macOS / Linux) | 38 standalone pure-Node commands with CanvasKit Skia WASM & zero Electron |
-| **Biubiu MCP** | `biubiu mcp` & Desktop Live MCP | Stdio JSON-RPC 2.0 | 12 standalone headless CLI tools + 19 desktop live-canvas tools across 11 IDEs |
+[Website](https://heybiubiu.dev/) · [User guide](https://heybiubiu.dev/docs/) · [中文指南](https://heybiubiu.dev/docs/zh-CN/)
 
-## SHA-256 Verification
+**中文**：biubiu 是一款本地项目设计工具。你可以自己画，也可以接入已有智能体或模型服务继续修改。桌面安装包尚未公开发布，请勿把 GitHub 自动生成的源码归档当作安装包。
 
-Download `SHA256SUMS.txt` or `meta.json` from any release tag and compare checksums alongside the official digital signature:
-
-```powershell
-# Windows x64 (PowerShell)
-Get-FileHash ".\Biubiu Setup 0.1.0.exe" -Algorithm SHA256
-```
-
-```bash
-# macOS Universal (Terminal)
-shasum -a 256 "./Biubiu-0.1.0-universal.dmg"
-```
-
-## Quick Headless CLI & MCP Setup
-
-```bash
-# Create or lint a .biu canvas document
-biubiu new hero-studio.biu --width 1440 --height 900
-biubiu lint hero-studio.biu --strict --json
-
-# Install Biubiu CLI skill for your AI coding agent
-biubiu init-agent --agent claude --scope project
-
-# Render offscreen preview or start 12-tool headless stdio MCP server
-biubiu render hero-studio.biu --out preview.png --scale 2
-biubiu mcp --project ./design-workspace
-```
+This repository hosts distribution information only. The application source is not published here.
